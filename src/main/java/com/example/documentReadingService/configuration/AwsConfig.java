@@ -1,0 +1,21 @@
+package com.example.documentReadingService.configuration;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.regions.providers.DefaultAwsRegionProviderChain;
+
+@Configuration
+public class AwsConfig {
+    //  @Value("${aws.region:us-east-1}")
+    // private String region;
+@Bean
+public S3Client  S3Client(){
+   return S3Client.builder()
+                   .credentialsProvider(DefaultCredentialsProvider.create()).build();
+}
+}
